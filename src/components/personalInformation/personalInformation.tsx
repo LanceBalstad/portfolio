@@ -2,37 +2,41 @@ import Card from "../card/card";
 import TechStack from "../techStack/techStack";
 import { cards } from "../../data/cards";
 import type { CardId } from "../../data/cards";
+import { degrees, school } from "../../data/education";
 import "./personalInformation.css";
 
 type PersonalInformationProps = {
   onOpenCard: (id: CardId) => void;
 };
 
-const educationLines = [
-  ["North Dakota State University,", "Fargo, ND"],
-  ["Master of Science (M.S.)", "in Computer Science,", "May 2025"],
-  ["Bachelor of Science (B.S.)", "in Computer Science,", "May 2024"],
-];
-
 const PersonalInformation = ({ onOpenCard }: PersonalInformationProps) => {
   return (
     <section className="personal-info">
-      <Card
-        title={cards.education.title}
-        className="personal-info-education fade-in"
-        onClick={() => onOpenCard("education")}
-      >
-        {educationLines.map((lines) => (
-          <span key={lines[0]}>
-            {lines.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
+      <div className="personal-info-education fade-in">
+        <Card
+          title={cards.education.title}
+          color={cards.education.color}
+          linkLabel="View More"
+          className="personal-info-education-card"
+          onClick={() => onOpenCard("education")}
+        >
+          <span>
+            <span>{school.name}</span>
+            <span>{school.program}</span>
           </span>
-        ))}
-      </Card>
+          {degrees.map(({ degree, date, gpa }) => (
+            <span key={degree}>
+              <span>{degree},</span>
+              <span>{date}</span>
+              <span>GPA: {gpa}</span>
+            </span>
+          ))}
+        </Card>
+      </div>
       <TechStack />
       <Card
         title={cards.curious.title}
+        color={cards.curious.color}
         className="personal-info-curious fade-in"
         linkLabel="View How I Work"
         onClick={() => onOpenCard("curious")}

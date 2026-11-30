@@ -3,6 +3,7 @@ import "./card.css";
 
 type CardProps = {
   title: string;
+  color: string;
   className?: string;
   linkLabel?: string;
   onClick: () => void;
@@ -11,6 +12,7 @@ type CardProps = {
 
 const Card = ({
   title,
+  color,
   className,
   linkLabel,
   onClick,
@@ -20,6 +22,7 @@ const Card = ({
     <button
       type="button"
       className={className ? `card ${className}` : "card"}
+      style={{ backgroundColor: color }}
       onClick={onClick}
     >
       <span className="card-content">

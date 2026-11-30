@@ -14,8 +14,16 @@ type SocialLink = {
 const links: SocialLink[] = [
   { label: "Email", href: "mailto:you@example.com", icon: <EmailIcon /> },
   { label: "GitHub", href: "https://github.com/", icon: <GithubIcon /> },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: <LinkedInIcon /> },
-  { label: "Figma", href: "https://www.figma.com/", icon: <FigmaIcon /> },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+    icon: <LinkedInIcon />,
+  },
+  {
+    label: "Figma",
+    href: "https://www.figma.com/design/4gNZ4SLPOKLyRruWdr4Zl8/Portfolio",
+    icon: <FigmaIcon />,
+  },
 ];
 
 const SocialLinks = () => {

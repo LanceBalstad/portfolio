@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import "./home.css";
 import Header from "../components/header/header";
 import Intro from "../components/intro/intro";
@@ -9,8 +10,24 @@ import FallingLeaves from "../components/fallingLeaves/fallingLeaves";
 import { dropLeaves } from "../components/fallingLeaves/leafStore";
 import TreeBanner from "../components/treeBanner/treeBanner";
 import CardModal from "../components/cardModal/cardModal";
+import ExperienceList from "../components/experienceList/experienceList";
+import ProjectList from "../components/projectList/projectList";
+import EducationList from "../components/educationList/educationList";
 import { cards } from "../data/cards";
 import type { CardId } from "../data/cards";
+
+const modalContent: Record<CardId, ReactNode> = {
+  experience: <ExperienceList />,
+  project1: <ProjectList />,
+  project2: <ProjectList />,
+  education: <EducationList />,
+  curious: (
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua.
+    </p>
+  ),
+};
 
 const Home = () => {
   const [openCardId, setOpenCardId] = useState<CardId | null>(null);
@@ -29,12 +46,11 @@ const Home = () => {
       </div>
       <CardModal
         open={openCard !== null}
-        title={openCard?.title ?? ""}
+        title={openCard ? (openCard.modalTitle ?? openCard.title) : ""}
+        color={openCard?.color ?? "transparent"}
         onClose={() => setOpenCardId(null)}
       >
-        {openCard?.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        {openCardId && modalContent[openCardId]}
       </CardModal>
     </div>
   );

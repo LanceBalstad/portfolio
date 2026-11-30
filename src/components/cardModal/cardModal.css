@@ -1,12 +1,11 @@
 .card-modal {
   box-sizing: border-box;
   width: calc(100% - 32px);
-  max-width: 640px;
+  max-width: 760px;
   max-height: calc(100% - 64px);
   padding: 0;
   font-family: "Playfair Display", serif;
   color: #242424;
-  background: linear-gradient(to bottom right, #f4eacf, #fff);
   border: 1px solid #000;
 }
 
@@ -43,7 +42,7 @@
   cursor: pointer;
 }
 
-.card-modal-content p {
+.card-modal-content > p {
   margin: 0 0 16px;
   font-size: 14px;
   line-height: 1.6;

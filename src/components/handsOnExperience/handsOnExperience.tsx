@@ -1,46 +1,26 @@
 import Card from "../card/card";
 import { cards } from "../../data/cards";
 import type { CardId } from "../../data/cards";
-import morningMini from "../../assets/images/morningMini.jpg";
-import glacialRetrievers from "../../assets/images/glacialRetrievers.jpg";
+import { jobs } from "../../data/experience";
+import { getProject } from "../../data/projects";
 import "./handsOnExperience.css";
 
 type HandsOnExperienceProps = {
   onOpenCard: (id: CardId) => void;
 };
 
-const jobs = [
-  {
-    role: "Software Developer | RDO Equipment Co.",
-    dates: "June 2024 – Present",
-    location: "Fargo, ND",
-  },
-  {
-    role: "Software Test Engineer Intern | Bell Bank",
-    dates: "May 2023 – May 2024",
-    location: "Fargo, ND",
-  },
-];
-
-const projects: {
-  id: CardId;
-  image: string;
-  imageAlt: string;
-  summary: string;
-}[] = [
+const projectCards: { id: CardId; projectId: string; summary: string }[] = [
   {
     id: "project1",
-    image: morningMini,
-    imageAlt: "Morning Mini crossword puzzle",
+    projectId: "morningMini",
     summary:
-      "Full-Stack mini crossword website with autonomous Rust/WebAssembly puzzle generation pipeline with AI-generated clues and cloud automation to publish new puzzles daily.",
+      "A daily crossword played by 100+ users, with every puzzle generated autonomously by a Rust/WebAssembly engine, AI-written clues, and cloud automation.",
   },
   {
     id: "project2",
-    image: glacialRetrievers,
-    imageAlt: "Glacial Retrievers website",
+    projectId: "glacialRetrievers",
     summary:
-      "Developed a cross-platform desktop application using Tauri, React, and Rust to organize developer notes linked to Azure DevOps work items.",
+      "A live website for a retriever kennel, where customers book boarding and training and the owner runs the business from an admin dashboard.",
   },
 ];
 
@@ -49,30 +29,37 @@ const HandsOnExperience = ({ onOpenCard }: HandsOnExperienceProps) => {
     <section className="hands-on fade-in">
       <Card
         title={cards.experience.title}
+        color={cards.experience.color}
         className="hands-on-experience fade-in"
         linkLabel="View More"
         onClick={() => onOpenCard("experience")}
       >
-        {jobs.map(({ role, dates, location }) => (
-          <span key={role}>
-            <span>{role}</span>
+        {jobs.map(({ role, company, dates, location }) => (
+          <span key={`${role}-${company}`}>
+            <span>
+              {role} | {company}
+            </span>
             <span>{dates}</span>
             <span>{location}</span>
           </span>
         ))}
       </Card>
-      {projects.map(({ id, image, imageAlt, summary }) => (
-        <Card
-          key={id}
-          title={cards[id].title}
-          className={`hands-on-${id} fade-in`}
-          linkLabel="View More"
-          onClick={() => onOpenCard(id)}
-        >
-          <img className="hands-on-image" src={image} alt={imageAlt} />
-          <span>{summary}</span>
-        </Card>
-      ))}
+      {projectCards.map(({ id, projectId, summary }) => {
+        const { image, imageAlt } = getProject(projectId);
+        return (
+          <Card
+            key={id}
+            title={cards[id].title}
+            color={cards[id].color}
+            className={`hands-on-${id} fade-in`}
+            linkLabel="View More"
+            onClick={() => onOpenCard(id)}
+          >
+            <img className="hands-on-image" src={image} alt={imageAlt} />
+            <span>{summary}</span>
+          </Card>
+        );
+      })}
     </section>
   );
 };

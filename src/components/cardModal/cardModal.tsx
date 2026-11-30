@@ -5,11 +5,18 @@ import "./cardModal.css";
 type CardModalProps = {
   open: boolean;
   title: string;
+  color: string;
   onClose: () => void;
   children: ReactNode;
 };
 
-const CardModal = ({ open, title, onClose, children }: CardModalProps) => {
+const CardModal = ({
+  open,
+  title,
+  color,
+  onClose,
+  children,
+}: CardModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -28,6 +35,7 @@ const CardModal = ({ open, title, onClose, children }: CardModalProps) => {
       ref={dialogRef}
       className="card-modal"
       aria-labelledby="card-modal-title"
+      style={{ backgroundColor: `color-mix(in srgb, ${color} 60%, #fff)` }}
       onClose={onClose}
       onClick={handleBackdropClick}
     >

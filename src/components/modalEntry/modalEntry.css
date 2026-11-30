@@ -1,0 +1,51 @@
+.modal-entry {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+}
+
+.modal-entry + .modal-entry {
+  border-top: 1px solid rgb(0 0 0 / 15%);
+}
+
+.modal-entry-aside {
+  padding-top: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgb(36 36 36 / 80%);
+}
+
+.modal-entry-main {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.modal-entry-main h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.modal-entry-main p {
+  margin: 0 0 8px;
+}
+
+.modal-entry-main ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  list-style-type: "–  ";
+}
+
+.modal-entry-main li + li {
+  margin-top: 4px;
+}
+
+@media (max-width: 720px) {
+  .modal-entry {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

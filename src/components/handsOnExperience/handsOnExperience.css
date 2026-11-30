@@ -13,7 +13,6 @@
 .hands-on-experience {
   --fade-order: 8;
   min-height: 258px;
-  background-color: #ad978c;
 }
 
 .hands-on-project1,
@@ -24,12 +23,10 @@
 
 .hands-on-project1 {
   --fade-order: 9;
-  background-color: #a89dac;
 }
 
 .hands-on-project2 {
   --fade-order: 10;
-  background-color: #b58966;
 }
 
 .hands-on-experience .card-body {

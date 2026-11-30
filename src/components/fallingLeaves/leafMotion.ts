@@ -21,7 +21,7 @@ export type LeafMotion = ReturnType<typeof createLeafMotion>;
 
 export const createLeafMotion = () => ({
   swingRate: randomBetween(1.6, 2.4),
-  swingSpeed: randomBetween(70, 110),
+  swingSpeed: randomBetween(90, 130),
   fallSpeed: randomBetween(28, 42),
   windStrength: randomBetween(12, 50),
   swingRateNoise: createNoise(randomBetween(0.3, 0.5)),

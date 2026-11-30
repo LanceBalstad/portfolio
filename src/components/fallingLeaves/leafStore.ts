@@ -18,7 +18,15 @@ export type Leaf = {
   scale: number;
 };
 
-const leafIcons: LeafIcon[] = [Leaf1, Leaf2, Leaf3, Leaf4, Leaf5, Leaf6, Leaf7];
+const leafIcons: LeafIcon[] = [
+  Leaf1,
+  Leaf2,
+  Leaf3,
+  Leaf4,
+  Leaf5,
+  Leaf6,
+  Leaf7,
+];
 
 const leafColors = [
   "#F0C552",
@@ -59,7 +67,7 @@ export const dropLeaves = (count: number) => {
     Icon: pickRandom(leafIcons),
     color: pickRandom(leafColors),
     left: randomBetween(2, 96),
-    scale: randomBetween(1, 2),
+    scale: randomBetween(1.3, 2),
   }));
   setLeaves([...leaves, ...newLeaves]);
 };
