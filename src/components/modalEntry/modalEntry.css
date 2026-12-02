@@ -43,6 +43,23 @@
   margin-top: 4px;
 }
 
+.modal-entry-main .modal-entry-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-entry-main .modal-entry-tech li {
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 13px;
+  background-color: rgb(0 0 0 / 10%);
+  border-radius: 999px;
+}
+
 @media (max-width: 720px) {
   .modal-entry {
     grid-template-columns: 1fr;

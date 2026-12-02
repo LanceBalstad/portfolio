@@ -18,6 +18,7 @@
   gap: 36px;
 }
 
+.header-nav a,
 .header-nav button {
   padding: 0;
   font: inherit;
@@ -29,6 +30,7 @@
   text-decoration: none;
 }
 
+.header-nav a:hover,
 .header-nav button:hover {
   text-decoration: underline;
 }

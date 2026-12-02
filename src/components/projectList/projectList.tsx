@@ -9,6 +9,7 @@ const ProjectList = () => {
         ({ id, name, note, image, imageAlt, description, highlights, tech, links }) => (
           <ModalEntry
             key={id}
+            tech={tech}
             aside={<img className="project-list-image" src={image} alt={imageAlt} />}
           >
             <h3>{name}</h3>
@@ -33,13 +34,6 @@ const ProjectList = () => {
                   ),
                 )}
               </p>
-            )}
-            {tech.length > 0 && (
-              <ul className="project-list-tech">
-                {tech.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
             )}
           </ModalEntry>
         ),

@@ -12,7 +12,6 @@ import TreeBanner from "../components/treeBanner/treeBanner";
 import CardModal from "../components/cardModal/cardModal";
 import ExperienceList from "../components/experienceList/experienceList";
 import ProjectList from "../components/projectList/projectList";
-import EducationList from "../components/educationList/educationList";
 import { cards } from "../data/cards";
 import type { CardId } from "../data/cards";
 
@@ -20,7 +19,6 @@ const modalContent: Record<CardId, ReactNode> = {
   experience: <ExperienceList />,
   project1: <ProjectList />,
   project2: <ProjectList />,
-  education: <EducationList />,
   curious: (
     <p>
       Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod

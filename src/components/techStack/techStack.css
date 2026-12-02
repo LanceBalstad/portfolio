@@ -7,11 +7,97 @@
 
 .tech-stack-logos {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  min-height: 74px;
+  gap: 24px;
+  /* min-height: 72px; */
   margin: 0;
-  padding: 0;
+  padding: 24px 0 12px 5px;
   list-style: none;
+  --tech-logo-color: #485a58;
+}
+
+.tech-stack-logos li {
+  --fade-order: calc(11 + var(--fade-index) * 0.5);
+  position: relative;
+  flex: 0 1 40px;
+  min-width: 0;
+}
+
+.tech-stack-logos li:hover,
+.tech-stack-logos li:focus-within,
+.tech-stack-logos li:has(.tech-stack-logo-tapped) {
+  z-index: 1;
+}
+
+.tech-stack-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  line-height: 0;
+  background: none;
+  border: none;
+  cursor: default;
+}
+
+.tech-stack-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  --logo-tint: var(--tech-logo-color);
+}
+
+.tech-stack-logo svg * {
+  transition: fill 0.12s ease-out;
+}
+
+.tech-stack-logo-tapped svg,
+.tech-stack-logo:focus-visible svg {
+  --logo-tint: initial;
+}
+
+.tech-stack-logo:focus-visible {
+  outline: 2px solid #242424;
+  outline-offset: 3px;
+}
+
+.tech-stack-tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 1;
+  padding: 3px 7px;
+  font: 12px / 1.4 system-ui, sans-serif;
+  color: #242424;
+  white-space: nowrap;
+  background-color: #fff;
+  border: 1px solid rgb(0 0 0 / 30%);
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 15%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.12s ease-out;
+}
+
+.tech-stack-logo-tapped .tech-stack-tooltip,
+.tech-stack-logo:focus-visible .tech-stack-tooltip {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .tech-stack-logo:hover .tech-stack-tooltip {
+    opacity: 1;
+  }
+
+  .tech-stack-logo:hover svg {
+    --logo-tint: initial;
+  }
+}
+
+@media (max-width: 720px) {
+  .tech-stack-logos {
+    gap: 12px;
+  }
 }

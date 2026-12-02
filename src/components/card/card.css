@@ -7,10 +7,13 @@
   text-align: center;
   background: none;
   border: 1px solid #000;
+}
+
+button.card {
   cursor: pointer;
 }
 
-.card:hover {
+button.card:hover {
   filter: brightness(1.06);
 }
 

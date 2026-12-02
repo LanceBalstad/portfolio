@@ -1,6 +1,7 @@
 .personal-info {
   display: grid;
   grid-template-columns: 337fr 754fr;
+  grid-template-rows: auto 1fr;
   grid-template-areas:
     "about stack"
     "about curious";
@@ -27,12 +28,14 @@
 .personal-info .tech-stack {
   --fade-order: 11;
   grid-area: stack;
+  padding-top: 12px;
 }
 
 .personal-info-curious {
   --fade-order: 12;
   grid-area: curious;
   min-height: 155px;
+  margin-bottom: 12px;
 }
 
 .personal-info-curious .card-content {
@@ -52,6 +55,7 @@
 @media (max-width: 720px) {
   .personal-info {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
     grid-template-areas:
       "about curious"
       "stack stack";
@@ -67,6 +71,14 @@
 
   .personal-info-education {
     padding: 12px;
+  }
+
+  .personal-info .tech-stack {
+    padding-top: 0;
+  }
+
+  .personal-info-curious {
+    margin-bottom: 0;
   }
 
   .personal-info-curious .card-content {

@@ -1,11 +1,11 @@
 import type { ComponentType } from "react";
-import Leaf1 from "../../assets/icons/leaf1";
-import Leaf2 from "../../assets/icons/leaf2";
-import Leaf3 from "../../assets/icons/leaf3";
-import Leaf4 from "../../assets/icons/leaf4";
-import Leaf5 from "../../assets/icons/leaf5";
-import Leaf6 from "../../assets/icons/leaf6";
-import Leaf7 from "../../assets/icons/leaf7";
+import Leaf1 from "../../assets/icons/leaves/leaf1";
+import Leaf2 from "../../assets/icons/leaves/leaf2";
+import Leaf3 from "../../assets/icons/leaves/leaf3";
+import Leaf4 from "../../assets/icons/leaves/leaf4";
+import Leaf5 from "../../assets/icons/leaves/leaf5";
+import Leaf6 from "../../assets/icons/leaves/leaf6";
+import Leaf7 from "../../assets/icons/leaves/leaf7";
 import { pickRandom, randomBetween } from "./random";
 
 type LeafIcon = ComponentType<{ fill: string }>;

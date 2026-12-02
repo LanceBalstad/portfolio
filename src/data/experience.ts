@@ -4,6 +4,7 @@ export type Job = {
   location: string;
   dates: string;
   highlights: string[];
+  tech: string[];
 };
 
 export const jobs: Job[] = [
@@ -19,6 +20,14 @@ export const jobs: Job[] = [
       "Replaced legacy email-to-SMS routing with a direct Twilio API integration.",
       "Established automated testing for backend and third-party APIs.",
     ],
+    tech: [
+      "C#",
+      ".NET",
+      "SQL Server",
+      "Power Platform",
+      "Azure",
+      "Playwright",
+    ],
   },
   {
     role: "Software Test Engineer Intern",
@@ -29,5 +38,6 @@ export const jobs: Job[] = [
       "Built and maintained automated tests for Service Bus workflows and backend integrations, increasing test coverage and reducing message-processing errors.",
       "Logged bugs and worked closely with developers to resolve them.",
     ],
+    tech: ["C#", ".NET", "SQL Server", "Selenium", "Swagger"],
   },
 ];

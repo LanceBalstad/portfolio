@@ -6,7 +6,7 @@ type CardProps = {
   color: string;
   className?: string;
   linkLabel?: string;
-  onClick: () => void;
+  onClick?: () => void;
   children?: ReactNode;
 };
 
@@ -18,18 +18,31 @@ const Card = ({
   onClick,
   children,
 }: CardProps) => {
+  const classes = className ? `card ${className}` : "card";
+  const content = (
+    <span className="card-content">
+      <span className="card-title">{title}</span>
+      <span className="card-body">{children}</span>
+      {linkLabel && <span className="card-link">{linkLabel} →</span>}
+    </span>
+  );
+
+  if (!onClick) {
+    return (
+      <div className={classes} style={{ backgroundColor: color }}>
+        {content}
+      </div>
+    );
+  }
+
   return (
     <button
       type="button"
-      className={className ? `card ${className}` : "card"}
+      className={classes}
       style={{ backgroundColor: color }}
       onClick={onClick}
     >
-      <span className="card-content">
-        <span className="card-title">{title}</span>
-        <span className="card-body">{children}</span>
-        <span className="card-link">{linkLabel} →</span>
-      </span>
+      {content}
     </button>
   );
 };
