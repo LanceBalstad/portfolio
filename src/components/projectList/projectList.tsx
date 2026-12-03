@@ -9,6 +9,7 @@ const ProjectList = () => {
         ({ id, name, note, image, imageAlt, description, highlights, tech, links }) => (
           <ModalEntry
             key={id}
+            links={links}
             tech={tech}
             aside={<img className="project-list-image" src={image} alt={imageAlt} />}
           >
@@ -21,19 +22,6 @@ const ProjectList = () => {
                   <li key={highlight}>{highlight}</li>
                 ))}
               </ul>
-            )}
-            {links.length > 0 && (
-              <p className="project-list-links">
-                {links.map(({ label, href }) =>
-                  href ? (
-                    <a key={label} href={href} target="_blank" rel="noreferrer">
-                      {label}
-                    </a>
-                  ) : (
-                    <span key={label}>{label}</span>
-                  ),
-                )}
-              </p>
             )}
           </ModalEntry>
         ),

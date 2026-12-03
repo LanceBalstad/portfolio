@@ -1,0 +1,26 @@
+.how-i-work-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-i-work-list-code {
+  margin: 4px 0 10px calc(-1 * (var(--modal-entry-aside-width) + var(--modal-entry-gap)));
+  padding: 12px 14px;
+  overflow-x: auto;
+  font: 12px / 1.5 ui-monospace, Consolas, monospace;
+  color: #242424;
+  background-color: rgb(0 0 0 / 8%);
+  border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+  .how-i-work-list-code {
+    margin-left: 0;
+  }
+}
+
+.how-i-work-list-comment {
+  color: rgb(36 36 36 / 60%);
+  font-style: italic;
+}

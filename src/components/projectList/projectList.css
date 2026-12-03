@@ -21,18 +21,6 @@
   font-style: italic;
 }
 
-.project-list .project-list-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.project-list-links a {
-  color: inherit;
-}
-
 @media (max-width: 720px) {
   .project-list-image {
     max-width: 240px;

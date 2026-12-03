@@ -12,11 +12,15 @@ type SocialLink = {
 };
 
 const links: SocialLink[] = [
-  { label: "Email", href: "mailto:you@example.com", icon: <EmailIcon /> },
-  { label: "GitHub", href: "https://github.com/", icon: <GithubIcon /> },
+  { label: "Email", href: "mailto:Balstad4L@gmail.com", icon: <EmailIcon /> },
+  {
+    label: "GitHub",
+    href: "https://github.com/LanceBalstad",
+    icon: <GithubIcon />,
+  },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/",
+    href: "https://www.linkedin.com/in/lance-balstad/",
     icon: <LinkedInIcon />,
   },
   {

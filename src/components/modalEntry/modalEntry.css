@@ -1,7 +1,9 @@
 .modal-entry {
+  --modal-entry-aside-width: 128px;
+  --modal-entry-gap: 20px;
   display: grid;
-  grid-template-columns: 128px 1fr;
-  gap: 20px;
+  grid-template-columns: var(--modal-entry-aside-width) 1fr;
+  gap: var(--modal-entry-gap);
   padding: 18px 0;
 }
 
@@ -41,6 +43,18 @@
 
 .modal-entry-main li + li {
   margin-top: 4px;
+}
+
+.modal-entry-main .modal-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.modal-entry-links a {
+  color: inherit;
 }
 
 .modal-entry-main .modal-entry-tech {

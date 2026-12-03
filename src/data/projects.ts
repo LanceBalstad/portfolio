@@ -3,11 +3,8 @@ import devNoteSync from "../assets/images/devNoteSync.jpg";
 import athena from "../assets/images/athena.jpg";
 import glacialRetrievers from "../assets/images/glacialRetrievers.jpg";
 import fora from "../assets/images/fora.jpg";
+import type { EntryLink } from "./links";
 
-export type ProjectLink = {
-  label: string;
-  href?: string;
-};
 
 export type Project = {
   id: string;
@@ -18,7 +15,7 @@ export type Project = {
   description: string;
   highlights: string[];
   tech: string[];
-  links: ProjectLink[];
+  links: EntryLink[];
 };
 
 export const projects: Project[] = [
