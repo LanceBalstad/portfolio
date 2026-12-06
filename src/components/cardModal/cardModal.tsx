@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { MouseEvent, ReactNode } from "react";
+import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import "./cardModal.css";
 
 type CardModalProps = {
@@ -35,7 +35,12 @@ const CardModal = ({
       ref={dialogRef}
       className="card-modal"
       aria-labelledby="card-modal-title"
-      style={{ backgroundColor: `color-mix(in srgb, ${color} 60%, #fff)` }}
+      style={
+        {
+          "--card-modal-background": `color-mix(in srgb, ${color} 60%, #fff)`,
+          backgroundColor: "var(--card-modal-background)",
+        } as CSSProperties
+      }
       onClose={onClose}
       onClick={handleBackdropClick}
     >

@@ -1,9 +1,7 @@
 .modal-entry {
-  --modal-entry-aside-width: 128px;
-  --modal-entry-gap: 20px;
   display: grid;
-  grid-template-columns: var(--modal-entry-aside-width) 1fr;
-  gap: var(--modal-entry-gap);
+  grid-template-columns: 128px 1fr;
+  gap: 20px;
   padding: 18px 0;
 }
 
@@ -55,6 +53,16 @@
 
 .modal-entry-links a {
   color: inherit;
+}
+
+.modal-entry-links button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .modal-entry-main .modal-entry-tech {

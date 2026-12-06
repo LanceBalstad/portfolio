@@ -22,11 +22,15 @@ const ModalEntry = ({
         {children}
         {links.length > 0 && (
           <p className="modal-entry-links">
-            {links.map(({ label, href }) =>
+            {links.map(({ label, href, onClick }) =>
               href ? (
                 <a key={label} href={href} target="_blank" rel="noreferrer">
                   {label}
                 </a>
+              ) : onClick ? (
+                <button key={label} type="button" onClick={onClick}>
+                  {label}
+                </button>
               ) : (
                 <span key={label}>{label}</span>
               ),

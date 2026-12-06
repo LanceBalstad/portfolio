@@ -4,34 +4,16 @@ export type WorkArea = {
   area: string;
   title: string;
   paragraphs: string[];
-  code?: string;
   links: EntryLink[];
+  hasSolverDemo?: boolean;
 };
-
-const solverSnippet = `// Try one across word: check each of its letters against the down word crossing it
-for (offset, &letter) in word.iter().enumerate() {
-    // Skip squares with no down word crossing them
-    if let Some((down_slot, down_pos)) = crossings[offset] {
-        let letter_idx = (letter - b'A') as usize;
-        // Lookup table: every down word with this letter at this position
-        let matches = &words_with_letter_at[down_slot][down_pos][letter_idx];
-        // Keep only down words with this letter at this position
-        let remaining = intersect_sorted(&down_candidates[down_slot], matches);
-        if remaining.is_empty() {
-            // No down word fits: undo and move on to the next across word
-            *down_candidates = saved.clone();
-            continue 'word;
-        }
-        down_candidates[down_slot] = remaining;
-    }
-}`;
 
 export const workAreas: WorkArea[] = [
   {
     area: "Frontend",
     title: "Behind the Design",
     paragraphs: [
-      "I typically use Figma to design mockups before beginning development. This portfolio itself started as a Figma mockup. You can explore that orignal mockup below where I outline the inspiration, design decisions, color palette, and overall layout.",
+      "I typically use Figma to design mockups before beginning development. This portfolio itself started as a Figma mockup. You can explore that original mockup below, where I outline the inspiration, design decisions, color palette, and overall layout.",
     ],
     links: [
       {
@@ -42,19 +24,20 @@ export const workAreas: WorkArea[] = [
   },
   {
     area: "Backend",
-    title: "Generating a crossword every day",
+    title: "Crossword Generator Logic",
     paragraphs: [
-      "Every Morning Mini puzzle starts as an empty 5×5 layout. A Rust solver, compiled to WebAssembly, fills it by placing across words one at a time. After each letter, it narrows the list of down words that could still cross that square, using a lookup table built up front, so each check is a quick merge of two sorted lists instead of a scan of every word.",
-      "If any down slot runs out of options, the word is rejected right away instead of searched deeper. The solver always fills the most constrained slot first, which keeps fully open grids from turning into an endless search. It fills each grid from a list of about 7,700 words, typically in under 2 seconds on a phone.",
+      "For my Morning Mini project, I built a crossword generation engine in Rust and compiled it to WebAssembly.",
+      "The algorithm uses a lookup table to quickly narrow down the possible vertical words that can intersect each letter of the horizontal word. It places one horizontal word at a time and checks it letter by letter, rejecting it as soon as a letter leaves a vertical slot with no options. When no word fits a row, it recursively backtracks and tries the next word in an earlier row. It also uses a heuristic to fill the most constrained row first.",
+      "While working with complex algorithms like this, I find it helpful to visualize the process step by step. When looking at code for the first time, I often utilize AI to help me understand the logic and flow of the algorithm. I find that AI is a great tutor in this way, as it's able to figure out where I'm confused faster than I could by looking at the algorithm alone. I'll also have AI create a visual demo like the one below to help me visualize the process. To internalize it, I'll type out each step in my own words.",
     ],
-    code: solverSnippet,
-    links: [{ label: "Play Morning Mini", href: "http://morningmini.com" }],
+    links: [],
+    hasSolverDemo: true,
   },
   {
     area: "Collaboration",
-    title: "Working directly with internal teams",
+    title: "Working Directly with Internal Teams",
     paragraphs: [
-      "At RDO, my role is to work closely with internal teams and help them get the features they need, more hands-on than a typical developer role. I learn how the people using a tool actually work, then shape the feature around that, and I stay in touch after it ships so it keeps fitting how they work.",
+      "At work, I collaborate closely with internal teams to build features around their needs. I've learned that what someone initially asks for isn't always the best solution to the problem they're trying to solve. I try to look beyond the request, anticipate what would make their workflow better, and often bring alternative ideas or mockups back to them before development begins. After a feature ships, I'll stay in touch to ensure it meets their needs.",
     ],
     links: [],
   },

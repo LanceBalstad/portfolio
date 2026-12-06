@@ -1,0 +1,367 @@
+.solver-demo {
+  --solver-new: #566b69;
+  --solver-failed: #9f4b1d;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-size: 14px;
+}
+
+.solver-demo h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.solver-demo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.solver-demo-back {
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.solver-demo-count {
+  font-size: 13px;
+  color: rgb(36 36 36 / 80%);
+}
+
+.solver-demo-panels {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "board lookup"
+    "words lookup";
+  align-content: start;
+  gap: 16px 24px;
+}
+
+.solver-demo-board {
+  grid-area: board;
+}
+
+.solver-demo-words {
+  grid-area: words;
+}
+
+.solver-demo-lookup {
+  grid-area: lookup;
+}
+
+.solver-demo-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 14px;
+  font-family: system-ui, sans-serif;
+}
+
+.solver-demo-grid-row {
+  display: flex;
+  gap: 2px;
+}
+
+.solver-demo-grid-label {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 18px;
+  font-size: 11px;
+  color: rgb(36 36 36 / 70%);
+}
+
+.solver-demo-grid-row .solver-demo-grid-label:first-child {
+  width: 16px;
+  height: 36px;
+}
+
+.solver-demo-grid-row:first-child .solver-demo-grid-label:first-child {
+  height: 18px;
+}
+
+.solver-demo-cell {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  font-weight: 700;
+  background-color: #fffaf0;
+  border: 1px solid #242424;
+  transition:
+    background-color 0.15s ease-out,
+    color 0.15s ease-out;
+}
+
+.solver-demo-cell-blocked {
+  background-color: #242424;
+}
+
+.solver-demo-cell-new {
+  color: #fff;
+  background-color: var(--solver-new);
+}
+
+.solver-demo-cell-checked {
+  color: var(--solver-new);
+  background-color: #e8ece9;
+}
+
+.solver-demo-cell-failed {
+  color: #fff;
+  background-color: var(--solver-failed);
+}
+
+.solver-demo-cell-removed {
+  color: var(--solver-failed);
+  text-decoration: line-through;
+  background-color: #f3e3da;
+}
+
+.solver-demo-cell-unchecked {
+  color: rgb(36 36 36 / 35%);
+}
+
+.solver-demo-down ul,
+.solver-demo-words ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.solver-demo-down li {
+  display: flex;
+  gap: 8px;
+  padding: 2px 6px;
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+.solver-demo-down-label {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 52px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.solver-demo-down-label small {
+  font-size: 10px;
+  font-weight: 400;
+  color: rgb(36 36 36 / 70%);
+}
+
+.solver-demo-down-changed {
+  background-color: rgb(86 107 105 / 18%);
+}
+
+.solver-demo-down-empty {
+  font-weight: 700;
+  color: var(--solver-failed);
+}
+
+.solver-demo-words ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.solver-demo-words li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 6px;
+  font:
+    13px system-ui,
+    sans-serif;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.solver-demo-word-group h5 {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(36 36 36 / 75%);
+}
+
+.solver-demo-word-number {
+  min-width: 14px;
+  font-size: 11px;
+  color: rgb(36 36 36 / 60%);
+}
+
+.solver-demo-word-placed {
+  font-weight: 700;
+  background-color: rgb(255 255 255 / 55%);
+}
+
+.solver-demo-word-current {
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--solver-new);
+}
+
+.solver-demo-word-current .solver-demo-word-number,
+.solver-demo-word-rejected .solver-demo-word-number {
+  color: rgb(255 255 255 / 80%);
+}
+
+.solver-demo-word-rejected {
+  color: #fff;
+  text-decoration: line-through;
+  background-color: var(--solver-failed);
+}
+
+.solver-demo-lookup-note {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: rgb(36 36 36 / 80%);
+}
+
+.solver-demo-lookup-empty {
+  display: none;
+}
+
+.solver-demo-table-scroll {
+  overflow-x: auto;
+}
+
+.solver-demo-table {
+  width: 100%;
+  font:
+    11px system-ui,
+    sans-serif;
+  border-collapse: collapse;
+}
+
+.solver-demo-table th,
+.solver-demo-table td {
+  height: 17px;
+  padding: 1px 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.solver-demo-table thead th {
+  font-weight: 400;
+  color: rgb(36 36 36 / 75%);
+}
+
+.solver-demo-table thead .solver-demo-table-group {
+  font-weight: 700;
+  color: #242424;
+  border-bottom: 1px solid rgb(0 0 0 / 20%);
+}
+
+.solver-demo-table tbody th {
+  width: 14px;
+  font-weight: 700;
+}
+
+.solver-demo-table td {
+  border: 1px solid rgb(0 0 0 / 8%);
+}
+
+.solver-demo-table tbody tr:nth-child(even) {
+  background-color: rgb(255 255 255 / 25%);
+}
+
+.solver-demo-table .solver-demo-table-group-start {
+  border-left: 2px solid rgb(0 0 0 / 30%);
+}
+
+.solver-demo-row-used th {
+  color: var(--solver-new);
+}
+
+.solver-demo-table .solver-demo-table-hit {
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--solver-new);
+}
+
+.solver-demo-table .solver-demo-table-failed {
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--solver-failed);
+}
+
+.solver-demo-footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 16px -24px 0;
+  padding: 12px 24px 14px;
+  background-color: var(--card-modal-background);
+  border-top: 1px solid rgb(0 0 0 / 15%);
+}
+
+.solver-demo-caption {
+  flex: 1;
+  min-height: 4.5em;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.solver-demo-nav {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.solver-demo-nav button {
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  line-height: 1;
+  color: inherit;
+  background-color: rgb(255 255 255 / 55%);
+  border: 1px solid #242424;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.solver-demo-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 720px) {
+  .solver-demo-panels {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "board"
+      "lookup"
+      "words";
+  }
+
+  .solver-demo-lookup-empty {
+    display: block;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  .solver-demo-table tbody tr:not(.solver-demo-row-used) {
+    display: none;
+  }
+}
