@@ -18,6 +18,8 @@
   width: 100%;
   max-width: 245px;
   aspect-ratio: 345 / 415;
+  display: block;
+  object-fit: cover;
   background-color: #d9d9d9;
   border: 1px solid #000;
 }

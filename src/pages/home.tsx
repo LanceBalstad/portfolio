@@ -29,7 +29,7 @@ const Home = () => {
 
   return (
     <div className="home-body">
-      <Header onOpenCard={setOpenCardId} />
+      <Header />
       <TreeBanner onShake={() => dropLeaves(5 + Math.floor(Math.random() * 6))} />
       <div className="home-content">
         <FallingLeaves />

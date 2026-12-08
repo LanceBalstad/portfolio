@@ -12,7 +12,7 @@ type PersonalInformationProps = {
 const PersonalInformation = ({ onOpenCard }: PersonalInformationProps) => {
   return (
     <section className="personal-info">
-      <div id="education" className="personal-info-education fade-in">
+      <div className="personal-info-education fade-in">
         <Card
           title="Education"
           color="#d3d5d2"
