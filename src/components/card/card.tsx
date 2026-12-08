@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useState } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import "./card.css";
 
 type CardProps = {
@@ -6,7 +7,8 @@ type CardProps = {
   color: string;
   className?: string;
   linkLabel?: string;
-  onClick?: () => void;
+  isOpen?: boolean;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   children?: ReactNode;
 };
 
@@ -15,10 +17,28 @@ const Card = ({
   color,
   className,
   linkLabel,
+  isOpen = false,
   onClick,
   children,
 }: CardProps) => {
-  const classes = className ? `card ${className}` : "card";
+  const [clickedWithPointer, setClickedWithPointer] = useState(false);
+  const classes = [
+    "card",
+    className,
+    isOpen && "card-open",
+    clickedWithPointer && "card-pointer-focus",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    setClickedWithPointer(event.detail > 0);
+    onClick?.(event);
+  };
+
+  const handleBlur = () => {
+    if (!isOpen) setClickedWithPointer(false);
+  };
   const content = (
     <span className="card-content">
       <span className="card-title">{title}</span>
@@ -40,7 +60,8 @@ const Card = ({
       type="button"
       className={classes}
       style={{ backgroundColor: color }}
-      onClick={onClick}
+      onClick={handleClick}
+      onBlur={handleBlur}
     >
       {content}
     </button>

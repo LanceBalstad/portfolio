@@ -6,10 +6,11 @@ import { degrees, school } from "../../data/education";
 import "./personalInformation.css";
 
 type PersonalInformationProps = {
-  onOpenCard: (id: CardId) => void;
+  openCardId: CardId | null;
+  onOpenCard: (id: CardId, element: HTMLElement) => void;
 };
 
-const PersonalInformation = ({ onOpenCard }: PersonalInformationProps) => {
+const PersonalInformation = ({ openCardId, onOpenCard }: PersonalInformationProps) => {
   return (
     <section className="personal-info">
       <div className="personal-info-education fade-in">
@@ -37,7 +38,8 @@ const PersonalInformation = ({ onOpenCard }: PersonalInformationProps) => {
         color={cards.curious.color}
         className="personal-info-curious fade-in"
         linkLabel="View How I Work"
-        onClick={() => onOpenCard("curious")}
+        isOpen={openCardId === "curious"}
+        onClick={(event) => onOpenCard("curious", event.currentTarget)}
       >
         <span>
           Click here if you're interested in how I design front end code with

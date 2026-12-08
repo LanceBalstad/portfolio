@@ -13,6 +13,10 @@ button.card {
   cursor: pointer;
 }
 
+.card-open {
+  visibility: hidden;
+}
+
 button.card:hover {
   filter: brightness(1.06);
 }
@@ -20,6 +24,10 @@ button.card:hover {
 .card:focus-visible {
   outline: 2px solid #242424;
   outline-offset: 3px;
+}
+
+.card-pointer-focus:focus-visible {
+  outline: none;
 }
 
 .card-content {

@@ -6,7 +6,8 @@ import { getProject } from "../../data/projects";
 import "./handsOnExperience.css";
 
 type HandsOnExperienceProps = {
-  onOpenCard: (id: CardId) => void;
+  openCardId: CardId | null;
+  onOpenCard: (id: CardId, element: HTMLElement) => void;
 };
 
 const projectCards: { id: CardId; projectId: string; summary: string }[] = [
@@ -24,7 +25,7 @@ const projectCards: { id: CardId; projectId: string; summary: string }[] = [
   },
 ];
 
-const HandsOnExperience = ({ onOpenCard }: HandsOnExperienceProps) => {
+const HandsOnExperience = ({ openCardId, onOpenCard }: HandsOnExperienceProps) => {
   return (
     <section className="hands-on fade-in">
       <Card
@@ -32,7 +33,8 @@ const HandsOnExperience = ({ onOpenCard }: HandsOnExperienceProps) => {
         color={cards.experience.color}
         className="hands-on-experience fade-in"
         linkLabel="View More"
-        onClick={() => onOpenCard("experience")}
+        isOpen={openCardId === "experience"}
+        onClick={(event) => onOpenCard("experience", event.currentTarget)}
       >
         {jobs.map(({ role, company, dates, location }) => (
           <span key={`${role}-${company}`}>
@@ -53,7 +55,8 @@ const HandsOnExperience = ({ onOpenCard }: HandsOnExperienceProps) => {
             color={cards[id].color}
             className={`hands-on-${id} fade-in`}
             linkLabel="View More"
-            onClick={() => onOpenCard(id)}
+            isOpen={openCardId === id}
+            onClick={(event) => onOpenCard(id, event.currentTarget)}
           >
             <img className="hands-on-image" src={image} alt={imageAlt} />
             <span>{summary}</span>

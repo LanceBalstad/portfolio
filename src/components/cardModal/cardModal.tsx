@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
-import type { CSSProperties, MouseEvent, ReactNode } from "react";
+import { useLayoutEffect, useRef } from "react";
+import type { CSSProperties, MouseEvent, ReactNode, SyntheticEvent } from "react";
+import { modalColor } from "../../data/cards";
 import "./cardModal.css";
 
 type CardModalProps = {
@@ -19,7 +20,7 @@ const CardModal = ({
 }: CardModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
@@ -30,6 +31,15 @@ const CardModal = ({
     if (event.target === event.currentTarget) onClose();
   };
 
+  const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
+    event.preventDefault();
+    onClose();
+  };
+
+  const handleNativeClose = () => {
+    if (open) onClose();
+  };
+
   return (
     <dialog
       ref={dialogRef}
@@ -37,11 +47,12 @@ const CardModal = ({
       aria-labelledby="card-modal-title"
       style={
         {
-          "--card-modal-background": `color-mix(in srgb, ${color} 60%, #fff)`,
+          "--card-modal-background": modalColor(color),
           backgroundColor: "var(--card-modal-background)",
         } as CSSProperties
       }
-      onClose={onClose}
+      onCancel={handleCancel}
+      onClose={handleNativeClose}
       onClick={handleBackdropClick}
     >
       <div className="card-modal-content">

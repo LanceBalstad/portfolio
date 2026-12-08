@@ -20,3 +20,6 @@ export const cards: Record<CardId, CardInfo> = {
   },
   curious: { title: "Curious About How I Work?", color: "#a48c66" },
 };
+
+export const modalColor = (color: string) =>
+  `color-mix(in srgb, ${color} 60%, #fff)`;

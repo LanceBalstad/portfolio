@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import "./home.css";
 import Header from "../components/header/header";
@@ -10,6 +10,7 @@ import FallingLeaves from "../components/fallingLeaves/fallingLeaves";
 import { dropLeaves } from "../components/fallingLeaves/leafStore";
 import TreeBanner from "../components/treeBanner/treeBanner";
 import CardModal from "../components/cardModal/cardModal";
+import { morphCard } from "../components/cardModal/cardMorph";
 import ExperienceList from "../components/experienceList/experienceList";
 import ProjectList from "../components/projectList/projectList";
 import HowIWorkList from "../components/howIWorkList/howIWorkList";
@@ -25,7 +26,20 @@ const modalContent: Record<CardId, ReactNode> = {
 
 const Home = () => {
   const [openCardId, setOpenCardId] = useState<CardId | null>(null);
+  const openCardElement = useRef<HTMLElement | null>(null);
   const openCard = openCardId ? cards[openCardId] : null;
+
+  const handleOpenCard = (id: CardId, element: HTMLElement) => {
+    openCardElement.current = element;
+    morphCard(element, cards[id].color, "open", () => setOpenCardId(id));
+  };
+
+  const handleCloseCard = () => {
+    if (!openCard) return;
+    morphCard(openCardElement.current, openCard.color, "close", () =>
+      setOpenCardId(null),
+    );
+  };
 
   return (
     <div className="home-body">
@@ -34,15 +48,15 @@ const Home = () => {
       <div className="home-content">
         <FallingLeaves />
         <Intro />
-        <HandsOnExperience onOpenCard={setOpenCardId} />
-        <PersonalInformation onOpenCard={setOpenCardId} />
+        <HandsOnExperience openCardId={openCardId} onOpenCard={handleOpenCard} />
+        <PersonalInformation openCardId={openCardId} onOpenCard={handleOpenCard} />
         <Footer />
       </div>
       <CardModal
         open={openCard !== null}
         title={openCard ? (openCard.modalTitle ?? openCard.title) : ""}
         color={openCard?.color ?? "transparent"}
-        onClose={() => setOpenCardId(null)}
+        onClose={handleCloseCard}
       >
         {openCardId && modalContent[openCardId]}
       </CardModal>
