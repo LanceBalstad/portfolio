@@ -9,6 +9,37 @@
   border: 1px solid #000;
 }
 
+@supports (animation-timeline: scroll()) {
+  .card-modal::after {
+    content: "";
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: 48px;
+    margin-top: -48px;
+    background: linear-gradient(transparent, var(--card-modal-background));
+    pointer-events: none;
+    opacity: 0;
+    animation: card-modal-fade linear both;
+    animation-timeline: scroll();
+    animation-range: calc(100% - 48px) 100%;
+  }
+
+  .card-modal:has(.solver-demo-footer)::after {
+    display: none;
+  }
+}
+
+@keyframes card-modal-fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
 .card-modal::backdrop {
   background-color: rgb(0 0 0 / 40%);
 }
@@ -40,6 +71,12 @@
   background: none;
   border: none;
   cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .card-modal {
+    max-height: calc(100% - 32px);
+  }
 }
 
 .card-modal-content > p {
